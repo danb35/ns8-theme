@@ -11,7 +11,7 @@
     "@carbon/themes": "10.55.6",
     "@nethserver/ns8-ui-lib": "2.2.2",
     "carbon-components": "10.59.2",
-    "postcss": "8.4.49",
+    "postcss": "8.5.23",
     "sass": "1.83.0",
     "tar": "7.4.3"
   }
