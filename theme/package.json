@@ -12,7 +12,7 @@
     "@nethserver/ns8-ui-lib": "2.2.2",
     "carbon-components": "10.59.2",
     "postcss": "8.5.33",
-    "sass": "1.83.4",
+    "sass": "1.108.2",
     "tar": "7.5.23"
   }
 }
