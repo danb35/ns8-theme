@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#
+# Copyright (C) 2026 ns8-theme contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+# expand-config copies theme/ into state/variant/ only when theme.service
+# starts. Without a restart after an update, nginx keeps appending the old
+# release's stylesheet to core.css and the old loader to config.production.js,
+# while the shell already loads the new dark.css. try-restart leaves a stopped
+# service stopped.
+
+exec 1>&2
+systemctl --user try-restart theme.service
