@@ -35,6 +35,35 @@
     box-shadow: $ns-shadow;
   }
 
+  // Carbon draws tooltips in inverse colors: near-black text and dark links for
+  // a white body in its dark theme. The body above is dark, so everything on it
+  // must be light, and the caret must match it.
+  .bx--tooltip {
+    color: $text-01;
+
+    .bx--tooltip__caret {
+      border-bottom-color: $ui-03;
+    }
+    .bx--link,
+    .bx--link:visited {
+      color: $link-02;
+    }
+    .bx--link:focus {
+      outline-color: $focus;
+    }
+    .bx--link:active,
+    .bx--link:active:visited,
+    .bx--link:active:visited:hover {
+      color: $text-01;
+    }
+  }
+
+  // Text that opens a tooltip (backup details) uses the primary button color,
+  // too dark for text here: color it like a link.
+  .tooltip-with-text-trigger .bx--tooltip__trigger:not(.bx--btn--icon-only) {
+    color: $link-01;
+  }
+
   // ---- Tags ------------------------------------------------------------------
   // Carbon v10 tag colors are fixed per color, not theme tokens. These are
   // the g100 tag colors, with blue moved to the brand cyan.
