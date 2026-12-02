@@ -14,7 +14,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { Readable } from "node:stream";
 import * as sass from "sass";
 import postcss from "postcss";
 import * as tar from "tar";
@@ -62,11 +61,11 @@ async function fetchCoreSources() {
   log("downloading", url);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`download failed: ${res.status} ${url}`);
-  await new Promise((resolve, reject) => {
-    Readable.fromWeb(res.body)
-      .pipe(tar.x({ cwd: dest, strip: 1, filter: (p) => /\/core\/ui\/src\//.test(p) }))
-      .on("finish", resolve)
-      .on("error", reject);
+  await tar.extract({
+    input: res.body,
+    cwd: dest,
+    strip: 1,
+    filter: (p) => /\/core\/ui\/src\//.test(p),
   });
   return dest;
 }
