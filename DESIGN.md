@@ -229,6 +229,8 @@ theme's tinted backgrounds, which turn muddy on dark.
 Dark UIs lose shadow-based depth. Modals, menus, combo box lists and overflow
 menus use layer 2 (`#393939`) plus `box-shadow: 0 2px 8px rgba(0,0,0,.6)`.
 Modal backdrop stays `rgba(0,0,0,.65)`.
+Interactive tooltips use the same surface, with `text-01` text (10.5:1) and
+`link-02` links (7.5:1) instead of Carbon's inverse colors.
 
 ### 4.5 The palette is data
 
