@@ -231,6 +231,8 @@ menus use layer 2 (`#393939`) plus `box-shadow: 0 2px 8px rgba(0,0,0,.6)`.
 Modal backdrop stays `rgba(0,0,0,.65)`.
 Interactive tooltips use the same surface, with `text-01` text (10.5:1) and
 `link-02` links (7.5:1) instead of Carbon's inverse colors.
+Gray tags in a modal step up to `#525252` (high-contrast to `#6f6f6f`) so the
+chip still shows on layer 2.
 
 ### 4.5 The palette is data
 
