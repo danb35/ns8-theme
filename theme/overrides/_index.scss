@@ -93,6 +93,19 @@
     background-color: #393939;
     color: #e0e0e0;
   }
+  // Modals are layer 2 (#393939): gray tags there would have no visible chip.
+  // One step lighter, like high-contrast tags on tiles. #e0e0e0 on it: 5.9:1.
+  .bx--modal-container {
+    .bx--tag--gray,
+    .bx--tag--cool-gray,
+    .bx--tag--warm-gray,
+    .bx--tag:not([class*="bx--tag--"]) {
+      background-color: #525252;
+    }
+    .bx--tag--high-contrast {
+      background-color: #6f6f6f;
+    }
+  }
 
   // ---- Inline notifications ------------------------------------------------
   // Low-contrast notifications have a tinted light background in the light
@@ -181,6 +194,17 @@
   }
   .disabled-tile {
     color: $text-03;
+  }
+
+  // ---- Apps: secondary text compiled with light-theme colors -----------------
+  // Apps compile their scoped styles against Carbon's white theme, so their
+  // $text-02 is #525252: 1.5:1 on a dark modal. Seen in dnshelper's zone
+  // wizard (a ".label" before tags, a ".note" paragraph). Core's own modal
+  // ".label"s are full-contrast bold text, so only a label followed by tags is
+  // matched; ".note" is used by neither core nor ns8-ui-lib.
+  .bx--modal-container .label:has(+ .bx--tag),
+  .bx--modal-container .note {
+    color: $text-02;
   }
 
   // ---- This module's own settings page ---------------------------------------
