@@ -17,7 +17,7 @@ repobase="${REPOBASE:-ghcr.io/danb35}"
 reponame="theme"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 
 # renovate: datasource=docker depName=docker.io/nginxinc/nginx-unprivileged
 nginx_tag=1.31.7-alpine
