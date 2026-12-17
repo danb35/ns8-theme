@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>NethServer/.github:ns8-automerge"]
+  "extends": ["local>NethServer/.github:ns8-automerge"],
+  "packageRules": [
+    {
+      "description": "vue-i18n 9+ requires Vue 3; the UI is on Vue 2.7",
+      "matchPackageNames": ["vue-i18n"],
+      "allowedVersions": "<9"
+    }
+  ]
 }
